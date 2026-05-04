@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صدقة جارية — محمد سعد رضوان رحمه الله</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a6b3c;
+            --primary-dark: #0f4a28;
+            --primary-light: #2d8a56;
+            --gold: #c9a227;
+            --gold-light: #e8bc30;
+            --bg: #f9f5f0;
+            --white: #ffffff;
+            --text: #2d2d2d;
+            --text-light: #777;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            direction: rtl;
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .site-title { font-size: 1.15rem; font-weight: 700; text-align: center; }
+        .site-title span { color: var(--gold-light); }
+
+        /* ── NAV ── */
+        nav {
+            background: var(--primary-dark);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        nav::-webkit-scrollbar { height: 0; }
+        .nav-inner {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-width: max-content;
+        }
+        .nav-btn {
+            padding: 0.7rem 1.1rem;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.72);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-btn:hover { color: white; background: rgba(255,255,255,0.06); }
+        .nav-btn.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
+
+        /* ── PAGES ── */
+        .page {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem 3rem;
+            animation: fadeUp .4s ease;
+        }
+        .page.active { display: block; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── SHARED ── */
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 55px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0.45rem auto 0;
+            border-radius: 2px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+        .ornament { text-align: center; color: var(--gold); font-size: 1.4rem; margin: 1rem 0; }
+
+        /* ══════════════════════════════
+           HOME PAGE
+        ══════════════════════════════ */
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '☽';
+            position: absolute;
+            font-size: 18rem;
+            opacity: 0.03;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+        }
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 1.9rem;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+        }
+        .hero h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+        .hero .name { color: var(--gold-light); font-size: 2.1rem; margin: 0.4rem 0; }
+        .hero .subtitle { font-size: 1rem; opacity: .85; margin-bottom: 1.5rem; }
+        .dua-box {
+            background: rgba(255,255,255,.14);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            line-height: 1.9;
+            display: inline-block;
+        }
+
+        .hadith-banner {
+            background: var(--white);
+            border-right: 5px solid var(--gold);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        .hadith-banner .ht {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--primary-dark);
+            margin-bottom: .4rem;
+        }
+        .hadith-banner .hs { font-size: .85rem; color: var(--text-light); }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .quick-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.4rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 3px solid var(--primary);
+            cursor: pointer;
+            transition: all .3s;
+        }
+        .quick-card:hover { transform: translateY(-4px); border-top-color: var(--gold); }
+        .quick-card .qi { font-size: 2.3rem; margin-bottom: .4rem; }
+        .quick-card .ql { font-size: .95rem; font-weight: 600; color: var(--primary); }
+
+        .info-card {
+            text-align: center;
+            background: linear-gradient(135deg, #fff8e8, #fff);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        .info-card p {
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            line-height: 2;
+        }
+
+        /* ══════════════════════════════
+           QURAN PAGE
+        ══════════════════════════════ */
+        .tab-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+        }
+        .tab-pill {
+            padding: .45rem 1rem;
+            border: 2px solid var(--primary);
+            background: none;
+            border-radius: 25px;
+            font-family: 'Cairo', sans-serif;
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all .25s;
+        }
+        .tab-pill.active, .tab-pill:hover { background: var(--primary); color: white; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .surah-header { text-align: center; margin-bottom: 1.5rem; }
+        .surah-name { font-family: 'Amiri', serif; font-size: 2.4rem; color: var(--primary); }
+        .surah-info { font-size: .88rem; color: var(--text-light); margin-top: .2rem; }
+        .basmala {
+            font-family: 'Amiri', serif;
+            font-size: 1.75rem;
+            text-align: center;
+            color: var(--primary);
+            margin: 1rem 0 1.2rem;
+        }
+        .ayah {
+            font-family: 'Amiri', serif;
+            font-size: 1.55rem;
+            line-height: 2.6;
+            text-align: justify;
+            direction: rtl;
+            padding: 1rem 1.4rem;
+            background: #fafaf8;
+            border-radius: 12px;
+            margin-bottom: .8rem;
+            color: #1a1a1a;
+        }
+        .anum {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px; height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: .75rem;
+            font-family: 'Cairo', sans-serif;
+            margin: 0 .25rem;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+        .surah-note {
+            text-align: center;
+            color: var(--text-light);
+            font-size: .85rem;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        /* ══════════════════════════════
+           ATHKAR PAGE
+        ══════════════════════════════ */
+        .athkar-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+        }
+        .zikr-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.4rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            border-right: 4px solid var(--primary);
+        }
+        .zikr-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            line-height: 2.1;
+            color: #1a1a1a;
+            margin-bottom: .6rem;
+            text-align: center;
+        }
+        .zikr-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: .15rem .75rem;
+            border-radius: 14px;
+            font-size: .82rem;
+            margin-bottom: .4rem;
+        }
+        .zikr-note { font-size: .82rem; color: var(--text-light); font-style: italic; margin-top: .3rem; }
+
+        /* ══════════════════════════════
+           HADITHS PAGE
+        ══════════════════════════════ */
+        .hadith-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .hadith-card::before {
+            content: '"';
+            position: absolute;
+            top: -12px; right: 12px;
+            font-size: 8rem;
+            color: var(--primary);
+            opacity: .05;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        .hadith-label {
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: .5px;
+            margin-bottom: .6rem;
+        }
+        .hadith-body {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--primary-dark);
+            margin-bottom: .7rem;
+        }
+        .hadith-narrator { font-size: .83rem; color: var(--text-light); }
+
+        /* ══════════════════════════════
+           DUA PAGE
+        ══════════════════════════════ */
+        .dua-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.4rem;
+        }
+        .dua-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            box-shadow: var(--shadow);
+            border-top: 3px solid var(--gold);
+        }
+        .dua-cat { font-size: .77rem; font-weight: 700; color: var(--gold); margin-bottom: .5rem; }
+        .dua-title { font-size: .97rem; font-weight: 700; color: var(--primary); margin-bottom: .6rem; }
+        .dua-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            line-height: 2;
+            color: #1a1a1a;
+            margin-bottom: .4rem;
+        }
+        .dua-meaning {
+            font-size: .82rem;
+            color: var(--text-light);
+            border-top: 1px solid #eee;
+            padding-top: .4rem;
+            margin-top: .4rem;
+        }
+
+        /* ══════════════════════════════
+           TASBIH PAGE
+        ══════════════════════════════ */
+        .tasbih-wrap { max-width: 580px; margin: 0 auto; }
+        .tasbih-display {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            border-radius: 20px;
+            padding: 2.2rem 1.5rem;
+            margin-bottom: 1.8rem;
+        }
+        .tasbih-phrase { font-family: 'Amiri', serif; font-size: 2rem; margin-bottom: .4rem; }
+        .tasbih-num { font-size: 5rem; font-weight: 700; line-height: 1; color: var(--gold-light); margin: .5rem 0; }
+        .tasbih-total-line { font-size: .88rem; opacity: .8; }
+
+        .tb-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .tb-btn {
+            padding: 1.3rem .5rem;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Cairo', sans-serif;
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .15s;
+            color: white;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .3rem;
+        }
+        .tb-btn:active { transform: scale(.93); }
+        .tb-arabic { font-family: 'Amiri', serif; font-size: 1.15rem; }
+        .tb-badge {
+            background: rgba(255,255,255,.22);
+            border-radius: 10px;
+            padding: .1rem .6rem;
+            font-size: .88rem;
+            min-width: 36px;
+            text-align: center;
+        }
+        .btn-g { background: var(--primary); }
+        .btn-b { background: #2471a3; }
+        .btn-p { background: #7d3c98; }
+
+        .reset-btn {
+            width: 100%;
+            padding: .8rem;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: .97rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .3s;
+        }
+        .reset-btn:hover { background: #c0392b; }
+
+        /* ══════════════════════════════
+           FOOTER
+        ══════════════════════════════ */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,.75);
+            text-align: center;
+            padding: 2.2rem 1rem;
+            font-size: .88rem;
+            line-height: 1.9;
+        }
+        footer .fd {
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin-bottom: .3rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .hero h1, .hero .name { font-size: 1.5rem; }
+            .bismillah { font-size: 1.45rem; }
+            .ayah { font-size: 1.3rem; }
+            .tasbih-num { font-size: 4rem; }
+            .section-title { font-size: 1.4rem; }
+            .dua-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .tb-grid { grid-template-columns: 1fr; }
+            .header-inner { gap: .3rem; }
+            .site-title { font-size: 1rem; }
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<!-- ██████ HEADER ██████ -->
+<header>
+    <div class="header-inner">
+        <div class="site-title">
+            🌿 صدقة جارية على روح &nbsp;<span>محمد سعد رضوان</span>&nbsp; رحمه الله
+        </div>
+    </div>
+</header>
+
+<!-- ██████ NAV ██████ -->
+<nav>
+    <div class="nav-inner">
+        <button class="nav-btn active"  onclick="goPage('home',this)">🏠 الرئيسية</button>
+        <button class="nav-btn"         onclick="goPage('quran',this)">📖 القرآن الكريم</button>
+        <button class="nav-btn"         onclick="goPage('athkar',this)">🌙 الأذكار</button>
+        <button class="nav-btn"         onclick="goPage('hadiths',this)">📚 الأحاديث</button>
+        <button class="nav-btn"         onclick="goPage('dua',this)">🤲 الأدعية</button>
+        <button class="nav-btn"         onclick="goPage('tasbih',this)">📿 التسبيح</button>
+    </div>
+</nav>
+
+<!-- ████████████████████████████████████
+     PAGE — الرئيسية
+████████████████████████████████████ -->
+<div id="page-home" class="page active">
+
+    <div class="hero">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>صدقة جارية على روح</h1>
+        <div class="name">محمد سعد رضوان</div>
+        <p class="subtitle">رحمه الله وأسكنه فسيح جناته وجعل قبره روضةً من رياض الجنة</p>
+        <div class="dua-box">
+            اللهم اغفر له وارحمه وعافه واعفُ عنه<br>
+            وأكرم نُزُله ووسِّع مدخله واغسله بالماء والثلج والبَرَد
+        </div>
+    </div>
+
+    <div class="hadith-banner">
+        <div class="ht">
+            «إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ:
+            إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ»
+        </div>
+        <div class="hs">رواه مسلم — كلُّ ما تقرأه وتذكر به في هذا الموقع يصل إليه بإذن الله 🌿</div>
+    </div>
+
+    <div class="ornament">✦ ❁ ✦</div>
+    <h2 class="section-title">اختر ما تريد</h2>
+
+    <div class="quick-grid">
+        <div class="quick-card" onclick="goPage('quran', navBtns()[1])">
+            <div class="qi">📖</div><div class="ql">القرآن الكريم</div>
+        </div>
+        <div class="quick-card" onclick="goPage('athkar', navBtns()[2])">
+            <div class="qi">🌙</div><div class="ql">الأذكار</div>
+        </div>
+        <div class="quick-card" onclick="goPage('hadiths', navBtns()[3])">
+            <div class="qi">📚</div><div class="ql">الأحاديث</div>
+        </div>
+        <div class="quick-card" onclick="goPage('dua', navBtns()[4])">
+            <div class="qi">🤲</div><div class="ql">الأدعية</div>
+        </div>
+        <div class="quick-card" onclick="goPage('tasbih', navBtns()[5])">
+            <div class="qi">📿</div><div class="ql">التسبيح</div>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <p>
+            كلُّ كلمةٍ طيبة تقرأها هنا، وكلُّ ذكرٍ تذكره، وكلُّ دعاءٍ ترفعه…<br>
+            <strong style="color:var(--gold)">يصل إليه بإذن الله</strong><br>
+            فاجعل لك ولروحه نصيباً من كلِّ زيارة
+        </p>
+    </div>
+</div>
+
+<!-- ████████████████████████████████████
+     PAGE — القرآن الكريم
+████████████████████████████████████ -->
+<div id="page-quran" class="page">
+    <h2 class="section-title">القرآن الكريم</h2>
+
+    <div class="tab-row">
+        <button class="tab-pill active" onclick="showTab('q','fatiha',this)">الفاتحة</button>
+        <button class="tab-pill"        onclick="showTab('q','kursi',this)">آية الكرسي</button>
+        <button class="tab-pill"        onclick="showTab('q','baqarah',this)">آخر البقرة</button>
+        <button class="tab-pill"        onclick="showTab('q','yasin',this)">يس</button>
+        <button class="tab-pill"        onclick="showTab('q','mulk',this)">الملك</button>
+        <button class="tab-pill"        onclick="showTab('q','ikhlas',this)">الإخلاص</button>
+        <button class="tab-pill"        onclick="showTab('q','falaq',this)">الفلق</button>
+        <button class="tab-pill"        onclick="showTab('q','nas',this)">الناس</button>
+    </div>
+
+    <!-- الفاتحة -->
+    <div id="q-fatiha" class="tab-content active">
+        <div class="card">
+            <div class="surah-header">
+                <div class="surah-name">سورة الفاتحة</div>
+                <div class="surah-info">مكية • ٧ آيات • أمُّ الكتاب</div>
+            </div>
+            <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="ayah">
+                الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ <span class="anum">١</span>
+                الرَّحْمَنِ الرَّحِيمِ <span class="anum">٢</span>
+                مَالِكِ يَوْمِ الدِّينِ <span class="anum">٣</span>
+                إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ <span class="anum">٤</span>
+                اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ <span class="anum">٥</span>
+                صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ <span class="anum">٦</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- آية الكرسي -->
+    <div id="q-kursi" class="tab-content">
+        <div class="card">
+            <div class="surah-header">
+                <div class="surah-name">آية الكرسي</div>
+                <div class="surah-info">سورة البقرة — الآية ٢٥٥</div>
+            </div>
+            <div class="ayah">
+                اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ <span class="anum">٢٥٥</span>
+            </div>
+            <p class="surah-note">«من قرأ آية الكرسي دُبُرَ كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا الموت» — النسائي</p>
+        </div>
+    </div>
+
+    <!-- آخر البقرة -->
+    <div id="q-baqarah" class="tab-content">
+        <div class="card">
+            <div class="surah-header">
+                <div class="surah-name">خاتمة سورة البقرة</div>
+                <div class="surah-info">الآيتان ٢٨٥ – ٢٨٦</div>
+            </div>
+            <div class="ayah">
+                آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ <span class="anum">٢٨٥</span>
+            </div>
+            <div class="ayah">
+                لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ <span class="anum">٢٨٦</span>
+            </div>
+            <p class="surah-note">«من قرأ الآيتين الأخيرتين من سورة البقرة في ليلة كفتاه» — متفق عليه</p>
+        </div>
+    </div>
+
+    <!-- يس -->
+    <div id="q-yasin" class="tab-content">
+        <div class="card">
+            <div class="surah-header">
+                <div class="surah-name">سورة يس</div>
+                <div class="surah-info">مكية • ٨٣ آية • قلب القرآن</div>
+            </div>
+            <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="ayah">
+                يس <span class="anum">١</span> وَالْقُرْآنِ الْحَكِيمِ <span class="anum">٢</span> إِنَّكَ لَمِنَ الْمُرْسَلِينَ <span class="anum">٣</span> عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ <span class="anum">٤</span> تَنزِيلَ الْعَزِيزِ الرَّحِيمِ <span class="anum">٥</span> لِتُنذِرَ قَوْمًا مَّا أُنذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ <span class="anum">٦</span> لَقَدْ حَقَّ الْقَوْلُ عَلَىٰ أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ <span class="anum">٧</span>
+            </div>
+            <div class="ayah">
+                وَجَاءَ مِنْ أَقْصَى الْمَدِينَةِ رَجُلٌ يَسْعَىٰ قَالَ يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ <span class="anum">٢٠</span> اتَّبِعُوا مَن لَّا يَسْأَلُكُمْ أَجْرًا وَهُم مُّهْتَدُونَ <span class="anum">٢١</span> وَمَا لِيَ لَا أَعْبُدُ الَّذِي فَطَرَنِي وَإِلَيْهِ تُرْجَعُونَ <span class="anum">٢٢</span>
+            </div>
+            <div class="ayah">
+                إِنَّمَا أَمْرُهُ إِذَا أَرَادَ شَيْئًا أَن يَقُولَ لَهُ كُن فَيَكُونُ <span class="anum">٨٢</span> فَسُبْحَانَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ وَإِلَيْهِ تُرْجَعُونَ <span class="anum">٨٣</span>
+            </div>
+            <p class="surah-note">«اقرؤوا يس على موتاكم» — رواه أبو داود وابن ماجه</p>
+        </div>
+    </div>
+
+    <!-- الملك -->
+    <div id="q-mulk" class="tab-content">
+        <div class="card">
+            <div class="surah-header">
+                <div class="surah-name">سورة الملك</div>
+                <div class="surah-info">مكية • ٣٠ آية • المانعة من عذاب القبر</div>
+            </div>
+            <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="ayah">
+                تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ <span class="anum">١</span>
+                الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ الْعَزِيزُ الْغَفُورُ <span class="anum">٢</span>
+                الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ <span class="anum">٣</span>
+                ثُمَّ ارْجِعِ الْبَصَرَ كَرَّتَيْنِ يَنقَلِبْ إِلَيْكَ الْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ <span class="anum">٤</span>
+                وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ وَجَعَلْنَاهَا رُجُومًا لِّلشَّيَاطِينِ ۖ وَأَعْتَدْنَا لَهُمْ عَذَابَ السَّعِيرِ <span class="anum">٥</span>
+            </div>
+            <div class="ayah">
+                أَأَمِنتُم مَّن فِي السَّمَاءِ أَن يَخْسِفَ بِكُمُ الْأَرْضَ فَإِذَا هِيَ تَمُورُ <span class="anum">١٦</span>
+                أَمْ أَمِنتُم مَّن فِي السَّمَاءِ أَن يُرْسِلَ عَلَيْكُمْ حَاصِبًا ۖ فَسَتَعْلَمُونَ كَيْفَ نَذِيرِ <span class="anum">١٧</span>
+                وَلَقَدْ كَذَّبَ الَّذِينَ مِن قَبْلِهِمْ فَكَيْفَ كَانَ نَكِيرِ <span class="anum">١٨</span>
+            </div>
+            <div class="ayah">
+                قُلْ هُوَ الرَّحْمَٰنُ آمَنَّا بِهِ وَعَلَيْهِ تَوَكَّلْنَا ۖ فَسَتَعْلَمُونَ مَنْ هُوَ فِي ضَلَالٍ مُّبِينٍ <span class="anum">٢٩</span>
+                قُلْ أَرَأَيْتُمْ إِنْ أَصْبَحَ مَاؤُكُمْ غَوْرًا فَمَن يَأْتِيكُم بِمَاءٍ مَّعِينٍ <span class="anum">٣٠</span>
+            </div>
+            <p class="surah-note">«سورة تبارك هي المانعة من عذاب القبر» — رواه الحاكم</p>
+        </div>
+    </div>
+
+    <!-- الإخلاص -->
+    <div id="q-ikhlas" class="tab-content">
+        <div class="card">
+            <div class="surah-header">
+                <div class="surah-name">سورة الإخلاص</div>
+                <div class="surah-info">مكية • ٤ آيات • تعدل ثلث القرآن</div>
+            </div>
+            <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="ayah" style="text-align:center; font-size:1.8rem; line-height:3;">
+                قُلْ هُوَ اللَّهُ أَحَدٌ <span class="anum">١</span>
+                اللَّهُ الصَّمَدُ <span class="anum">٢</span>
+                لَمْ يَلِدْ وَلَمْ يُولَدْ <span class="anum">٣</span>
+                وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ <span class="anum">٤</span>
+            </div>
+            <p class="surah-note">«قُلْ هُوَ اللَّهُ أَحَدٌ تعدل ثلث القرآن» — رواه مسلم</p>
+        </div>
+    </div>
+
+    <!-- الفلق -->
+    <div id="q-falaq" class="tab-content">
+        <div class="card">
+            <div class="surah-header">
+                <div class="surah-name">سورة الفلق</div>
+                <div class="surah-info">مكية • ٥ آيات • من المعوِّذتَين</div>
+            </div>
+            <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="ayah" style="text-align:center; font-size:1.7rem; line-height:3;">
+                قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ <span class="anum">١</span>
+                مِن شَرِّ مَا خَلَقَ <span class="anum">٢</span>
+                وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ <span class="anum">٣</span>
+                وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ <span class="anum">٤</span>
+                وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ <span class="anum">٥</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- الناس -->
+    <div id="q-nas" class="tab-content">
+        <div class="card">
+            <div class="surah-header">
+                <div class="surah-name">سورة الناس</div>
+                <div class="surah-info">مكية • ٦ آيات • من المعوِّذتَين</div>
+            </div>
+            <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <div class="ayah" style="text-align:center; font-size:1.7rem; line-height:3;">
+                قُلْ أَعُوذُ بِرَبِّ النَّاسِ <span class="anum">١</span>
+                مَلِكِ النَّاسِ <span class="anum">٢</span>
+                إِلَٰهِ النَّاسِ <span class="anum">٣</span>
+                مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ <span class="anum">٤</span>
+                الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ <span class="anum">٥</span>
+                مِنَ الْجِنَّةِ وَالنَّاسِ <span class="anum">٦</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ████████████████████████████████████
+     PAGE — الأذكار
+████████████████████████████████████ -->
+<div id="page-athkar" class="page">
+    <h2 class="section-title">الأذكار</h2>
+
+    <div class="athkar-tabs tab-row">
+        <button class="tab-pill active" onclick="showTab('a','morning',this)">🌅 أذكار الصباح</button>
+        <button class="tab-pill"        onclick="showTab('a','evening',this)">🌙 أذكار المساء</button>
+        <button class="tab-pill"        onclick="showTab('a','prayer',this)">🕌 أذكار بعد الصلاة</button>
+        <button class="tab-pill"        onclick="showTab('a','sleep',this)">😴 أذكار النوم</button>
+    </div>
+
+    <!-- صباح -->
+    <div id="a-morning" class="tab-content active">
+        <div class="zikr-card">
+            <div class="zikr-text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+            <span class="zikr-badge">مرة واحدة</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ</div>
+            <span class="zikr-badge">مرة واحدة</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</div>
+            <span class="zikr-badge">مرة واحدة — سيد الاستغفار</span>
+            <p class="zikr-note">«من قالها موقناً بها فمات من يومه دخل الجنة» — رواه البخاري</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ</div>
+            <span class="zikr-badge">٤ مرات</span>
+            <p class="zikr-note">«من قالها أربعاً أعتق الله ربعه من النار» — رواه أبو داود</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+            <span class="zikr-badge">١٠٠ مرة</span>
+            <p class="zikr-note">«من قال سبحان الله وبحمده مائة مرة حطت خطاياه وإن كانت مثل زبد البحر» — متفق عليه</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+            <span class="zikr-badge">١٠ مرات</span>
+            <p class="zikr-note">«كانت له عدل عشر رقاب وكُتبت له مائة حسنة» — رواه مسلم</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ</div>
+            <span class="zikr-badge">٣ مرات</span>
+        </div>
+    </div>
+
+    <!-- مساء -->
+    <div id="a-evening" class="tab-content">
+        <div class="zikr-card">
+            <div class="zikr-text">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+            <span class="zikr-badge">مرة واحدة</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ</div>
+            <span class="zikr-badge">مرة واحدة</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</div>
+            <span class="zikr-badge">مرة واحدة — سيد الاستغفار</span>
+            <p class="zikr-note">«من قالها موقناً بها فمات من ليلته دخل الجنة» — رواه البخاري</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</div>
+            <span class="zikr-badge">٣ مرات</span>
+            <p class="zikr-note">«لم يضره شيء» — رواه أبو داود والترمذي</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</div>
+            <span class="zikr-badge">٣ مرات</span>
+            <p class="zikr-note">«لم يضره لدغ شيء تلك الليلة» — رواه مسلم</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ</div>
+            <span class="zikr-badge">مرة واحدة</span>
+        </div>
+    </div>
+
+    <!-- بعد الصلاة -->
+    <div id="a-prayer" class="tab-content">
+        <div class="zikr-card">
+            <div class="zikr-text">أَسْتَغْفِرُ اللَّهَ</div>
+            <span class="zikr-badge">٣ مرات</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</div>
+            <span class="zikr-badge">مرة واحدة</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+            <span class="zikr-badge">مرة واحدة</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ</div>
+            <span class="zikr-badge">مرة واحدة</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">سُبْحَانَ اللَّهِ</div>
+            <span class="zikr-badge">٣٣ مرة</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">الْحَمْدُ لِلَّهِ</div>
+            <span class="zikr-badge">٣٣ مرة</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُ أَكْبَرُ</div>
+            <span class="zikr-badge">٣٣ مرة</span>
+            <p class="zikr-note">«من سبّح الله في دبر كل صلاة ثلاثاً وثلاثين... غُفرت خطاياه» — رواه مسلم</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">آية الكرسي دُبُر كل صلاة مكتوبة</div>
+            <span class="zikr-badge">مرة واحدة</span>
+            <p class="zikr-note">«لم يمنعه من دخول الجنة إلا الموت» — النسائي</p>
+        </div>
+    </div>
+
+    <!-- النوم -->
+    <div id="a-sleep" class="tab-content">
+        <div class="zikr-card">
+            <div class="zikr-text">بِسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div>
+            <span class="zikr-badge">عند النوم</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ</div>
+            <span class="zikr-badge">٣ مرات</span>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ</div>
+            <span class="zikr-badge">مرة واحدة</span>
+            <p class="zikr-note">«فإن متَّ من ليلتك متَّ على الفطرة» — متفق عليه</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">سُبْحَانَ اللَّهِ ٣٣ — الْحَمْدُ لِلَّهِ ٣٣ — اللَّهُ أَكْبَرُ ٣٤</div>
+            <span class="zikr-badge">عند النوم</span>
+            <p class="zikr-note">«هو خير لك مما سألت» — متفق عليه</p>
+        </div>
+        <div class="zikr-card">
+            <div class="zikr-text">قُلْ هُوَ اللَّهُ أَحَدٌ ، وَالْمُعَوِّذَتَانِ</div>
+            <span class="zikr-badge">٣ مرات — ينفث في كفيه ويمسح بهما جسده</span>
+            <p class="zikr-note">«كان النبي ﷺ إذا أوى إلى فراشه كل ليلة جمع كفيه...» — رواه البخاري</p>
+        </div>
+    </div>
+</div>
+
+<!-- ████████████████████████████████████
+     PAGE — الأحاديث
+████████████████████████████████████ -->
+<div id="page-hadiths" class="page">
+    <h2 class="section-title">الأحاديث النبوية الشريفة</h2>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب الصدقة الجارية</div>
+        <div class="hadith-body">«إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ»</div>
+        <div class="hadith-narrator">عن أبي هريرة رضي الله عنه — رواه مسلم</div>
+    </div>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب رفع درجة الميت بدعاء ولده</div>
+        <div class="hadith-body">«إِنَّ الرَّجُلَ لَتُرْفَعُ دَرَجَتُهُ فِي الْجَنَّةِ، فَيَقُولُ: أَنَّى هَذَا؟ فَيُقَالُ: بِاسْتِغْفَارِ وَلَدِكَ لَكَ»</div>
+        <div class="hadith-narrator">عن أبي هريرة رضي الله عنه — رواه ابن ماجه وصحّحه الألباني</div>
+    </div>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب فضل القرآن الكريم</div>
+        <div class="hadith-body">«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»</div>
+        <div class="hadith-narrator">عن عثمان بن عفان رضي الله عنه — رواه البخاري</div>
+    </div>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب فضل التسبيح</div>
+        <div class="hadith-body">«مَنْ قَالَ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ، حُطَّتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ»</div>
+        <div class="hadith-narrator">عن أبي هريرة رضي الله عنه — متفق عليه</div>
+    </div>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب أحب الكلام إلى الله</div>
+        <div class="hadith-body">«كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ»</div>
+        <div class="hadith-narrator">عن أبي هريرة رضي الله عنه — متفق عليه</div>
+    </div>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب الدال على الخير</div>
+        <div class="hadith-body">«مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ»</div>
+        <div class="hadith-narrator">عن أبي مسعود الأنصاري رضي الله عنه — رواه مسلم</div>
+    </div>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب الصلاة على النبي ﷺ</div>
+        <div class="hadith-body">«مَنْ صَلَّى عَلَيَّ وَاحِدَةً، صَلَّى اللَّهُ عَلَيْهِ عَشْرًا»</div>
+        <div class="hadith-narrator">عن أبي هريرة رضي الله عنه — رواه مسلم</div>
+    </div>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب فضل لا إله إلا الله</div>
+        <div class="hadith-body">«مَنْ قَالَ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ عَشْرَ مَرَّاتٍ، كَانَ كَمَنْ أَعْتَقَ أَرْبَعَةَ أَنْفُسٍ مِنْ وَلَدِ إِسْمَاعِيلَ»</div>
+        <div class="hadith-narrator">عن أبي أيوب الأنصاري رضي الله عنه — متفق عليه</div>
+    </div>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب الاستغفار</div>
+        <div class="hadith-body">«وَاللَّهِ إِنِّي لَأَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً»</div>
+        <div class="hadith-narrator">عن أبي هريرة رضي الله عنه — رواه البخاري</div>
+    </div>
+
+    <div class="hadith-card">
+        <div class="hadith-label">باب أحب الأعمال</div>
+        <div class="hadith-body">«أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»</div>
+        <div class="hadith-narrator">عن عائشة رضي الله عنها — متفق عليه</div>
+    </div>
+</div>
+
+<!-- ████████████████████████████████████
+     PAGE — الأدعية
+████████████████████████████████████ -->
+<div id="page-dua" class="page">
+    <h2 class="section-title">الأدعية المأثورة</h2>
+
+    <div class="dua-grid">
+        <div class="dua-card">
+            <div class="dua-cat">دعاء للميت</div>
+            <div class="dua-title">دعاء صلاة الجنازة</div>
+            <div class="dua-text">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ وَأَدْخِلْهُ الْجَنَّةَ وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ</div>
+            <div class="dua-meaning">رواه مسلم</div>
+        </div>
+
+        <div class="dua-card">
+            <div class="dua-cat">دعاء للميت</div>
+            <div class="dua-title">دعاء النور والسعة في القبر</div>
+            <div class="dua-text">اللَّهُمَّ أَنِرْ قَبْرَهُ وَأَفْسِحْ لَهُ فِيهِ وَاجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ وَلَا تَجْعَلْهُ حُفْرَةً مِنْ حُفَرِ النَّارِ</div>
+            <div class="dua-meaning">من أدعية السلف الصالح</div>
+        </div>
+
+        <div class="dua-card">
+            <div class="dua-cat">دعاء قرآني</div>
+            <div class="dua-title">دعاء المغفرة للمؤمنين</div>
+            <div class="dua-text">رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ</div>
+            <div class="dua-meaning">سورة الحشر: ١٠</div>
+        </div>
+
+        <div class="dua-card">
+            <div class="dua-cat">دعاء الرحمة</div>
+            <div class="dua-title">دعاء عام للمسلمين</div>
+            <div class="dua-text">اللَّهُمَّ اغْفِرْ لِلْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ</div>
+            <div class="dua-meaning">من الأدعية المأثورة</div>
+        </div>
+
+        <div class="dua-card">
+            <div class="dua-cat">إهداء الثواب</div>
+            <div class="dua-title">دعاء الإهداء — يُقال بعد كل قراءة</div>
+            <div class="dua-text">اللَّهُمَّ إِنِّي أَهْدِي ثَوَابَ مَا قَرَأْتُهُ وَذَكَرْتُهُ إِلَى رُوحِ مُحَمَّدٍ سَعْدٍ رِضْوَانَ، فَاجْعَلْهُ لَهُ نُوراً فِي قَبْرِهِ وَرِفْعَةً فِي دَرَجَتِهِ وَسَعَةً فِي رِزْقِهِ</div>
+            <div class="dua-meaning">يُستحب قوله بعد كل زيارة للموقع</div>
+        </div>
+
+        <div class="dua-card">
+            <div class="dua-cat">دعاء الجنة</div>
+            <div class="dua-title">دعاء الفردوس الأعلى</div>
+            <div class="dua-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَعُوذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ</div>
+            <div class="dua-meaning">رواه ابن ماجه وصحّحه الألباني</div>
+        </div>
+
+        <div class="dua-card">
+            <div class="dua-cat">دعاء الصبر</div>
+            <div class="dua-title">دعاء أهل المصيبة</div>
+            <div class="dua-text">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا</div>
+            <div class="dua-meaning">رواه مسلم — لمن أُصيب بفقد عزيز</div>
+        </div>
+
+        <div class="dua-card">
+            <div class="dua-cat">دعاء قرآني</div>
+            <div class="dua-title">دعاء الذرية الصالحة</div>
+            <div class="dua-text">رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ</div>
+            <div class="dua-meaning">سورة إبراهيم: ٤٠</div>
+        </div>
+    </div>
+</div>
+
+<!-- ████████████████████████████████████
+     PAGE — التسبيح
+████████████████████████████████████ -->
+<div id="page-tasbih" class="page">
+    <h2 class="section-title">التسبيح الرقمي</h2>
+
+    <div class="tasbih-wrap">
+        <div class="tasbih-display">
+            <div class="tasbih-phrase" id="cur-phrase">سُبْحَانَ اللَّهِ</div>
+            <div class="tasbih-num" id="cur-num">0</div>
+            <div class="tasbih-total-line">الإجمالي: <span id="total-num">0</span></div>
+        </div>
+
+        <div class="tb-grid">
+            <button class="tb-btn btn-g" onclick="tap('subhan')">
+                <span class="tb-arabic">سُبْحَانَ اللَّهِ</span>
+                اضغط للتسبيح
+                <span class="tb-badge" id="cnt-subhan">0</span>
+            </button>
+            <button class="tb-btn btn-b" onclick="tap('hamad')">
+                <span class="tb-arabic">الْحَمْدُ لِلَّهِ</span>
+                اضغط للتحميد
+                <span class="tb-badge" id="cnt-hamad">0</span>
+            </button>
+            <button class="tb-btn btn-p" onclick="tap('akbar')">
+                <span class="tb-arabic">اللَّهُ أَكْبَرُ</span>
+                اضغط للتكبير
+                <span class="tb-badge" id="cnt-akbar">0</span>
+            </button>
+        </div>
+
+        <button class="reset-btn" onclick="resetAll()">🔄 إعادة التعيين</button>
+
+        <div class="card" style="margin-top:1.4rem; text-align:center;">
+            <p style="font-family:'Amiri',serif; font-size:1.2rem; color:var(--primary-dark); line-height:2;">
+                «أَحَبُّ الْكَلَامِ إِلَى اللَّهِ أَرْبَعٌ:<br>
+                <strong>سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ»</strong>
+            </p>
+            <p style="font-size:.82rem; color:var(--text-light); margin-top:.3rem;">رواه مسلم</p>
+        </div>
+
+        <div class="card" style="text-align:center; background:#f0f9f4;">
+            <p style="color:var(--primary); font-weight:600; margin-bottom:.4rem;">كل تسبيحة تصل إلى روح</p>
+            <p style="font-family:'Amiri',serif; font-size:1.35rem; color:var(--primary-dark);">محمد سعد رضوان رحمه الله</p>
+        </div>
+    </div>
+</div>
+
+<!-- ████████████████████████████████████
+     FOOTER
+████████████████████████████████████ -->
+<footer>
+    <div class="fd">اللهم ارحم محمد سعد رضوان وأسكنه فسيح جناتك</div>
+    <p>اللهم اجعل هذا الموقع صدقةً جاريةً تصل إليه</p>
+    <p style="margin-top:.4rem; font-size:.78rem; opacity:.55;">كلُّ قراءة وذكر ودعاء يُهدى إلى روحه الطاهرة</p>
+</footer>
+
+<!-- ████████████████████████████████████
+     JAVASCRIPT
+████████████████████████████████████ -->
+<script>
+    /* ── Page Navigation ── */
+    function navBtns() { return document.querySelectorAll('.nav-btn'); }
+
+    function goPage(id, btn) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('page-' + id).classList.add('active');
+        if (btn) btn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── Generic Tab Switcher ── */
+    function showTab(group, id, btn) {
+        // hide all tab-contents inside the same page
+        const page = btn.closest('.page');
+        page.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        // deactivate sibling pills in the same row
+        btn.parentElement.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+        document.getElementById(group + '-' + id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    /* ── Tasbih Counter ── */
+    const cnts = { subhan: 0, hamad: 0, akbar: 0 };
+    const labels = {
+        subhan: 'سُبْحَانَ اللَّهِ',
+        hamad:  'الْحَمْدُ لِلَّهِ',
+        akbar:  'اللَّهُ أَكْبَرُ'
+    };
+    let last = 'subhan';
+
+    function tap(key) {
+        cnts[key]++;
+        last = key;
+        document.getElementById('cnt-' + key).textContent = cnts[key];
+        document.getElementById('cur-phrase').textContent = labels[key];
+        document.getElementById('cur-num').textContent = cnts[key];
+        document.getElementById('total-num').textContent = cnts.subhan + cnts.hamad + cnts.akbar;
+    }
+
+    function resetAll() {
+        ['subhan','hamad','akbar'].forEach(k => {
+            cnts[k] = 0;
+            document.getElementById('cnt-' + k).textContent = '0';
+        });
+        document.getElementById('cur-num').textContent = '0';
+        document.getElementById('total-num').textContent = '0';
+        document.getElementById('cur-phrase').textContent = labels[last];
+    }
+</script>
+</body>
+</html>
